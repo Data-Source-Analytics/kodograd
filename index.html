@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>КодоГрад — три академии разработки для детей</title>
+  <meta name="description" content="Интерактивное приключение для юных разработчиков 9–14 лет: академия Android (Kotlin), академия игр (Unity, Unreal, VR) и академия веба (HTML, CSS, JavaScript). Уроки, квизы, XP и ачивки. Работает офлайн.">
+  <meta name="theme-color" content="#22a45d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="КодоГрад">
+  <script>
+    /* Тема применяется до загрузки стилей, чтобы страница не мигала */
+    (function () {
+      try {
+        var t = localStorage.getItem('kodograd-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* пусто */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Живое небо КодоГрада: облака днём, звёзды ночью -->
+  <div class="sky-layer" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="stars">
+      <i class="star star-1"></i><i class="star star-2"></i><i class="star star-3"></i><i class="star star-4"></i><i class="star star-5"></i>
+    </div>
+  </div>
+
+  <div class="app-root" id="app-root">
+    <header class="site-header" id="site-header"></header>
+    <main class="app-main" id="app-main"></main>
+    <footer class="site-footer" id="site-footer"></footer>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- Диалог: как тебя зовут -->
+  <dialog class="dlg" id="name-dialog" aria-labelledby="name-dialog-title">
+    <div class="dlg-body">
+      <h2 class="dlg-title" id="name-dialog-title">Как тебя зовут?</h2>
+      <p class="dlg-text">Наставники будут обращаться к тебе по имени. Это необязательно!</p>
+      <input class="input" id="name-input" type="text" placeholder="Например: Саша" maxlength="24" autocomplete="off">
+      <div class="dlg-actions">
+        <button class="btn btn-ghost" data-action="start-skip">Без имени</button>
+        <button class="btn" data-action="start-confirm">🚀 Поехали!</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Диалог: установка на iPhone -->
+  <dialog class="dlg" id="ios-dialog" aria-labelledby="ios-dialog-title">
+    <div class="dlg-body">
+      <h2 class="dlg-title" id="ios-dialog-title">Установка на iPhone и iPad</h2>
+      <div class="dlg-text dlg-steps">
+        <p>Safari умеет ставить сайты как приложения:</p>
+        <p><span class="step-ico">📤</span> 1. Нажми кнопку «Поделиться» внизу Safari</p>
+        <p><span class="step-ico">➕</span> 2. Выбери «На экран “Домой”» и подтверди</p>
+        <p class="muted">Появится иконка КодоГрада — приложение будет открываться без браузера и работать даже без интернета.</p>
+      </div>
+      <div class="dlg-actions">
+        <button class="btn" data-action="dlg-close" data-dlg="ios-dialog">Понятно</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Диалог: сброс прогресса -->
+  <dialog class="dlg" id="reset-dialog" aria-labelledby="reset-dialog-title">
+    <div class="dlg-body">
+      <h2 class="dlg-title">Точно начать заново?</h2>
+      <p class="dlg-text">Весь прогресс исчезнет: XP, ачивки и открытые занятия. Это действие нельзя отменить.</p>
+      <div class="dlg-actions">
+        <button class="btn btn-outline" data-action="dlg-close" data-dlg="reset-dialog">Отмена</button>
+        <button class="btn btn-danger" data-action="reset-confirm">Да, стереть</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/highlight.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
